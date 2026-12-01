@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Евгений — фронтенд-разработчик</title>
+  <meta name="description" content="Портфолио Евгения, фронтенд-разработчика: интерфейсы на HTML, CSS и JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#top" class="logo">Евгений</a>
+    <nav aria-label="Основная навигация">
+      <a href="#projects">Проекты</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Делаю интерфейсы, которыми приятно пользоваться.</h1>
+      <p class="hero-lead">Я Евгений, начинающий фронтенд-разработчик. Верстаю адаптивные страницы на HTML и CSS и оживляю их на JavaScript.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#projects">Смотреть проекты</a>
+        <a class="btn btn-ghost" href="#contact">Написать мне</a>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Проекты</h2>
+      <ul class="project-list">
+        <li class="project">
+          <span class="project-year">2026</span>
+          <div class="project-body">
+            <h3>Киноклуб</h3>
+            <p>Адаптивный каталог фильмов: карточки с постерами и описаниями, навигационная панель и поиск по названию, который работает без перезагрузки страницы.</p>
+            <p class="project-stack">HTML5, CSS Grid, Media Queries, JavaScript (DOM, события)</p>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Демо</a>
+            <a href="#" target="_blank" rel="noopener">Код</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>Обо мне</h2>
+      <div class="about-text">
+        <p>Учусь веб-разработке и делаю первые проекты на чистом HTML, CSS и JavaScript. Мне нравится, когда страница из набора тегов превращается в живой интерфейс, который реагирует на действия пользователя.</p>
+        <p>Ищу первую работу или стажировку во фронтенде, где можно расти рядом с опытными разработчиками.</p>
+      </div>
+
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>HTML5</h3>
+          <ul>
+            <li>Структура страниц</li>
+            <li>Текст, списки, изображения, формы</li>
+            <li>Классы, id и атрибуты</li>
+            <li>Подключение стилей и скриптов</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>CSS3</h3>
+          <ul>
+            <li>Flexbox и Grid</li>
+            <li>Адаптивная вёрстка, Media Queries</li>
+            <li>Размеры, отступы, границы</li>
+            <li>Работа с изображениями</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>JavaScript</h3>
+          <ul>
+            <li>Переменные, функции, массивы, циклы</li>
+            <li>Работа с DOM и событиями</li>
+            <li>Динамическое управление элементами</li>
+            <li>Поиск и фильтрация на странице</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Инструменты</h3>
+          <ul>
+            <li>Visual Studio Code</li>
+            <li>Браузерные DevTools</li>
+            <li>Отладка JavaScript</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Давайте поговорим</h2>
+      <p>Проще всего написать на почту, отвечаю в течение пары дней.</p>
+      <a class="contact-mail" href="mailto:evgeny.furik@yandex.ru">evgeny.furik@yandex.ru</a>
+      <ul class="socials">
+        <li><a href="https://github.com/EvgenyFurik" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://t.me/evoblesse" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Евгений</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
