@@ -1,0 +1,161 @@
+/* ---------- Переменные: меняйте цвета и шрифты здесь ---------- */
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --text: #14213d;
+  --muted: #5a6680;
+  --line: #d3d9e6;
+  --accent: #2f4bff;
+  --accent-text: #ffffff;
+
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  --max: 960px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1424;
+    --surface: #171d33;
+    --text: #e8ecf8;
+    --muted: #9aa5c4;
+    --line: #2a3354;
+    --accent: #7d92ff;
+    --accent-text: #0f1424;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1424;
+  --surface: #171d33;
+  --text: #e8ecf8;
+  --muted: #9aa5c4;
+  --line: #2a3354;
+  --accent: #7d92ff;
+  --accent-text: #0f1424;
+  color-scheme: dark;
+}
+
+/* ---------- База ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--font-body);
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+main, .site-header, .site-footer {
+  width: min(100% - 2.5rem, var(--max));
+  margin-inline: auto;
+}
+
+/* ---------- Шапка ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1rem 0;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.logo { font: 700 1.25rem var(--font-head); text-decoration: none; margin-right: auto; }
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-header nav a { text-decoration: none; color: var(--muted); }
+.site-header nav a:hover { color: var(--text); }
+.theme-toggle {
+  width: 2.5rem; height: 2.5rem;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--text);
+  font-size: 1.1rem; cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(4rem, 14vw, 9rem) 0 clamp(3rem, 8vw, 6rem); }
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+.hero-lead { max-width: 52ch; margin: 1.75rem 0 2rem; color: var(--muted); font-size: 1.2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.btn {
+  display: inline-block; padding: 0.8rem 1.4rem;
+  border-radius: 999px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-text);
+  font-weight: 500; text-decoration: none;
+  transition: transform 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+
+/* ---------- Секции ---------- */
+.section { padding: clamp(3rem, 8vw, 5.5rem) 0; border-top: 1px solid var(--line); }
+.section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1.75rem; }
+
+/* ---------- Проекты ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.filter {
+  padding: 0.4rem 1rem; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--muted); font: inherit; font-size: 0.95rem; cursor: pointer;
+}
+.filter:hover { color: var(--text); }
+.filter.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.project-list { list-style: none; margin: 0; padding: 0; }
+.project {
+  display: grid; grid-template-columns: 4rem 1fr auto; gap: 1.5rem;
+  padding: 1.75rem 0.5rem; border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.project:hover { background: var(--surface); }
+.project[hidden] { display: none; }
+.project-year { color: var(--muted); font-variant-numeric: tabular-nums; }
+.project h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.project p { margin: 0; max-width: 56ch; }
+.project-stack { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem !important; }
+.project-links { display: flex; gap: 1rem; align-items: start; }
+.project-links a { text-underline-offset: 4px; }
+.project-links a:hover { color: var(--accent); }
+
+/* ---------- Обо мне ---------- */
+.about-text { max-width: 60ch; }
+.about-text p { margin: 0 0 1rem; }
+.skill-groups {
+  display: grid; gap: 2rem 2.5rem; margin-top: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.skill-group h3 { font-size: 1.15rem; padding-bottom: 0.6rem; margin-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+.skill-group ul { list-style: none; margin: 0; padding: 0; }
+.skill-group li { padding: 0.3rem 0; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+
+/* ---------- Контакты ---------- */
+.contact p { max-width: 50ch; color: var(--muted); }
+.contact-mail {
+  display: inline-block; margin: 0.5rem 0 1.5rem;
+  font: 700 clamp(1.6rem, 5vw, 3rem) var(--font-head);
+  text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+.contact-mail:hover { color: var(--accent); }
+.socials { list-style: none; display: flex; gap: 1.5rem; padding: 0; margin: 0; }
+
+.site-footer { padding: 2rem 0 3rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 640px) {
+  .site-header nav { display: none; }
+  .project { grid-template-columns: 1fr; gap: 0.5rem; }
+  .project-links { margin-top: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
